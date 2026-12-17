@@ -1,4 +1,8 @@
-.PHONY: up down check aws-reset
+.PHONY: up down check aws-reset argocd
+
+# SSH host of the K3s server. kubectl runs there, never against the local kubeconfig.
+APOLLO ?= apollo
+REMOTE_KUBECTL = ssh $(APOLLO) KUBECONFIG=.kube/config kubectl
 
 up:
 	./scripts/kind-up.sh
@@ -16,3 +20,8 @@ down:
 
 aws-reset:
 	curl -s -X POST localhost:4566/_ministack/reset
+
+argocd:
+	kubectl kustomize gitops/bootstrap/argocd | $(REMOTE_KUBECTL) apply --server-side --force-conflicts -f -
+	$(REMOTE_KUBECTL) -n argocd rollout status deploy,sts --timeout=600s
+	$(REMOTE_KUBECTL) apply -f - < gitops/bootstrap/root.yaml
