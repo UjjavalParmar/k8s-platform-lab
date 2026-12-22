@@ -1,0 +1,48 @@
+# Traefik is the Gateway API controller: the one way into the cluster from outside.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://traefik.github.io/charts
+    chart: traefik
+    targetRevision: 43.3.1
+    helm:
+      valuesObject:
+        providers:
+          kubernetesGateway:
+            enabled: true
+          kubernetesIngress:
+            enabled: false
+        service:
+          spec:
+            type: ClusterIP # no load balancer on a single node
+        ports:
+          web:
+            hostPort: 80 # opens port 80 on the server itself
+          websecure:
+            hostPort: 443
+        updateStrategy:
+          rollingUpdate:
+            maxUnavailable: 1 # two pods cannot hold the same host port, so replace in place
+            maxSurge: 0
+        gateway:
+          listeners:
+            web:
+              port: 8000 # Traefik's container port, not 80
+              protocol: HTTP
+              namespacePolicy:
+                from: All # accept routes from every namespace
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: traefik
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
