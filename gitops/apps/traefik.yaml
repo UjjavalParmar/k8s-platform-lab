@@ -19,23 +19,30 @@ spec:
             enabled: false
         service:
           spec:
-            type: ClusterIP # no load balancer on a single node
+            type: ClusterIP
         ports:
           web:
-            hostPort: 80 # opens port 80 on the server itself
+            hostPort: 80
           websecure:
             hostPort: 443
         updateStrategy:
           rollingUpdate:
-            maxUnavailable: 1 # two pods cannot hold the same host port, so replace in place
+            maxUnavailable: 1
             maxSurge: 0
         gateway:
           listeners:
             web:
-              port: 8000 # Traefik's container port, not 80
+              port: 8000
               protocol: HTTP
               namespacePolicy:
-                from: All # accept routes from every namespace
+                from: All
+            websecure:
+              port: 8443
+              protocol: HTTPS
+              namespacePolicy:
+                from: All
+              certificateRefs:
+                - name: apollo-tls
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik
