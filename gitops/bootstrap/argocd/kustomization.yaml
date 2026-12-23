@@ -5,3 +5,13 @@ resources:
   - namespace.yaml
   # Release manifest, not the Helm chart: the chart can lag behind security releases.
   - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+  - httproute.yaml
+patches:
+  # TLS ends at the gateway, so argocd-server must serve plain HTTP behind it.
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: argocd-cmd-params-cm
+      data:
+        server.insecure: "true"
