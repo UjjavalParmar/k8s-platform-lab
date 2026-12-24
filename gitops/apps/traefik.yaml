@@ -12,6 +12,7 @@ spec:
     targetRevision: 43.3.1
     helm:
       valuesObject:
+        image: {tag: v3.8.3}
         providers:
           kubernetesGateway:
             enabled: true
