@@ -43,6 +43,13 @@ spec:
                 - name: traefik-gateway
                   namespace: traefik
                   sectionName: websecure
+        kubeControllerManager:
+          enabled: false # K3s runs it inside the k3s process and does not expose its metrics
+        kubeScheduler:
+          enabled: false
+        kubeProxy:
+          enabled: false
+
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
