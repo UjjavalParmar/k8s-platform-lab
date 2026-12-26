@@ -31,6 +31,10 @@ spec:
                     requests:
                       storage: 20Gi
         grafana:
+          admin:
+            existingSecret: grafana-admin # made by hand, outside Git; the chart's random password changes on every Argo CD render
+            userKey: admin-user
+            passwordKey: admin-password
           route:
             main:
               enabled: true
