@@ -89,5 +89,5 @@ spec:
   secretName: home-tls
   dnsNames: ["*.home.devopslife.space"]
   issuerRef:
-    name: letsencrypt-staging
+    name: letsencrypt
     kind: ClusterIssuer

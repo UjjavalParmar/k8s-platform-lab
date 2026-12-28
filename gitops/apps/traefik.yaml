@@ -47,6 +47,14 @@ spec:
                 from: All
               certificateRefs:
                 - name: apollo-tls
+            websecure-home:
+              port: 8443
+              protocol: HTTPS
+              hostname: "*.home.devopslife.space"
+              namespacePolicy:
+                from: All
+              certificateRefs:
+                - name: home-tls
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik
