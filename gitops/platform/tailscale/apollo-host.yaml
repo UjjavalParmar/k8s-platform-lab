@@ -52,6 +52,23 @@ spec:
       serviceAccountName: apollo-host
       hostNetwork: true
       dnsPolicy: ClusterFirstWithHostNet # host-network pods otherwise use the host's DNS, which can't resolve kubernetes.default.svc
+      initContainers:
+        # Traffic forwarded to pods (hostPort -> Traefik) must fit the 1200-byte tunnel, and
+        # PMTU discovery does not work on that path: cap TCP MSS both ways (1160 = 1200 - 40).
+        # shortcut: IPv4 rules only, on the nftables backend apollo uses; add ip6tables if clients use tailnet IPv6.
+        - name: clamp-mss
+          image: tailscale/tailscale:v1.106.6
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              for r in "-o tailscale0 -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu" \
+                       "-i tailscale0 -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --set-mss 1160"; do
+                iptables-nft -t mangle -C FORWARD $r 2>/dev/null || iptables-nft -t mangle -A FORWARD $r
+              done
+          securityContext:
+            privileged: true
       containers:
         - name: tailscale
           image: tailscale/tailscale:v1.106.6
