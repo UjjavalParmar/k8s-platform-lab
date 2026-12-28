@@ -55,6 +55,7 @@ spec:
       namespace: traefik
   hostnames:
     - whoami.apollo.internal
+    - whoami.home.devopslife.space
   rules:
     - backendRefs:
         - name: whoami
