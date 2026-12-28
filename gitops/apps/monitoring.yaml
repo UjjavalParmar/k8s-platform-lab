@@ -38,11 +38,14 @@ spec:
           route:
             main:
               enabled: true
-              hostnames: [grafana.apollo.internal]
+              hostnames: [grafana.apollo.internal, grafana.home.devopslife.space]
               parentRefs:
                 - name: traefik-gateway
                   namespace: traefik
                   sectionName: websecure
+                - name: traefik-gateway
+                  namespace: traefik
+                  sectionName: websecure-home
         kubeControllerManager:
           enabled: false # K3s runs it inside the k3s process and does not expose its metrics
         kubeScheduler:
