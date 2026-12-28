@@ -51,6 +51,7 @@ spec:
     spec:
       serviceAccountName: apollo-host
       hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet # host-network pods otherwise use the host's DNS, which can't resolve kubernetes.default.svc
       containers:
         - name: tailscale
           image: tailscale/tailscale:v1.106.6
