@@ -19,6 +19,9 @@ spec:
           kubernetesIngress:
             enabled: false
         service:
+          annotations:
+            tailscale.com/expose: "true"
+            tailscale.com/hostname: apollo
           spec:
             type: ClusterIP
         ports:
