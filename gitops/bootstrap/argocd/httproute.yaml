@@ -7,8 +7,12 @@ spec:
     - name: traefik-gateway
       namespace: traefik
       sectionName: websecure
+    - name: traefik-gateway
+      namespace: traefik
+      sectionName: websecure-home
   hostnames:
     - argocd.apollo.internal
+    - argocd.home.devopslife.space
   rules:
     - backendRefs:
         - name: argocd-server
@@ -25,6 +29,7 @@ spec:
       sectionName: web
   hostnames:
     - argocd.apollo.internal
+    - argocd.home.devopslife.space
   rules:
     - filters:
         - type: RequestRedirect
