@@ -76,6 +76,10 @@ spec:
               value: "false"
             - name: TS_DEBUG_FIREWALL_MODE
               value: auto
+            # 1200 + 80 bytes of WireGuard headers = 1280, the IPv6 minimum MTU.
+            # The default (1280 -> 1360 on the wire) was dropped on a mobile IPv6 path.
+            - name: TS_DEBUG_MTU
+              value: "1200"
             - name: POD_NAME
               valueFrom:
                 fieldRef:
