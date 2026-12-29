@@ -30,7 +30,13 @@ spec:
                   resources:
                     requests:
                       storage: 20Gi
+        defaultRules:
+          create: false # start from a blank slate: no bundled alert or recording rules
         grafana:
+          defaultDashboardsEnabled: false # no bundled dashboards; build our own
+          persistence: # keep dashboards made in the UI across pod restarts
+            enabled: true
+            size: 2Gi
           admin:
             existingSecret: grafana-admin # made by hand, outside Git; the chart's random password changes on every Argo CD render
             userKey: admin-user
