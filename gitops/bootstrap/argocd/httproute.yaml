@@ -6,12 +6,8 @@ spec:
   parentRefs:
     - name: traefik-gateway
       namespace: traefik
-      sectionName: websecure
-    - name: traefik-gateway
-      namespace: traefik
       sectionName: websecure-home
   hostnames:
-    - argocd.apollo.internal
     - argocd.home.devopslife.space
   rules:
     - backendRefs:
@@ -28,7 +24,6 @@ spec:
       namespace: traefik
       sectionName: web
   hostnames:
-    - argocd.apollo.internal
     - argocd.home.devopslife.space
   rules:
     - filters:

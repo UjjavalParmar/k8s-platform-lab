@@ -44,11 +44,8 @@ spec:
           route:
             main:
               enabled: true
-              hostnames: [grafana.apollo.internal, grafana.home.devopslife.space]
+              hostnames: [grafana.home.devopslife.space]
               parentRefs:
-                - name: traefik-gateway
-                  namespace: traefik
-                  sectionName: websecure
                 - name: traefik-gateway
                   namespace: traefik
                   sectionName: websecure-home
