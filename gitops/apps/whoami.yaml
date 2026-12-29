@@ -1,4 +1,4 @@
-# Demo app behind the Traefik gateway: http://whoami.apollo.internal
+# Demo app behind the Traefik gateway: https://whoami.home.devopslife.space
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
