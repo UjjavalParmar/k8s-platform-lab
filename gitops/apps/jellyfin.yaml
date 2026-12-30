@@ -11,6 +11,8 @@ spec:
     targetRevision: 3.7.0
     helm:
       valuesObject:
+        deploymentStrategy:
+          type: Recreate # SQLite on the config volume: never run two pods at once
         httpRoute:
           enabled: true
           parentRefs:
@@ -21,6 +23,8 @@ spec:
         persistence:
           config:
             size: 5Gi # Jellyfin's database and settings, on local-path
+            annotations:
+              argocd.argoproj.io/sync-options: Prune=false
           media:
             type: hostPath
             hostPath: /srv/media
