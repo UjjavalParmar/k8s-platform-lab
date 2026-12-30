@@ -8,6 +8,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: qbittorrent-config
   namespace: media
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
 spec:
   accessModes: [ReadWriteOnce]
   resources:
@@ -82,6 +84,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: radarr-config
   namespace: media
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
 spec:
   accessModes: [ReadWriteOnce]
   resources:
@@ -156,6 +160,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: sonarr-config
   namespace: media
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
 spec:
   accessModes: [ReadWriteOnce]
   resources:
@@ -230,6 +236,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: prowlarr-config
   namespace: media
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
 spec:
   accessModes: [ReadWriteOnce]
   resources:
@@ -301,6 +309,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: seerr-config
   namespace: media
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false
 spec:
   accessModes: [ReadWriteOnce]
   resources:
